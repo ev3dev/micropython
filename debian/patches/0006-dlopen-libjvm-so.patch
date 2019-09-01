@@ -1,0 +1,16 @@
+diff --git a/ports/unix/modjni.c b/ports/unix/modjni.c
+index 902c34f10..c0fd9e517 100644
+--- a/ports/unix/modjni.c
++++ b/ports/unix/modjni.c
+@@ -599,7 +599,10 @@ STATIC void create_jvm(void) {
+ 
+     void *libjvm = dlopen(LIBJVM_SO, RTLD_NOW | RTLD_GLOBAL);
+     if (!libjvm) {
+-        mp_raise_msg(&mp_type_OSError, "unable to load libjvm.so, use LD_LIBRARY_PATH");
++        void *libjvm = dlopen("/usr/lib/jvm/default-java/lib/server/" LIBJVM_SO, RTLD_NOW | RTLD_GLOBAL);
++        if (!libjvm) {
++            mp_raise_msg(&mp_type_OSError, "unable to load libjvm.so, use LD_LIBRARY_PATH");
++        }
+     }
+     int (*_JNI_CreateJavaVM)(void*, void**, void*) = dlsym(libjvm, "JNI_CreateJavaVM");
+ 

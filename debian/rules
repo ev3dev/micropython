@@ -1,0 +1,55 @@
+#!/usr/bin/make -f
+#export DH_VERBOSE = 1
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all,-format
+
+export DEB_CFLAGS_MAINT_APPEND  = -Wformat -Werror=format-security
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed
+
+export BUILD_VERBOSE = 1
+
+export CFLAGS_EXTRA := $(CPPFLAGS) $(CFLAGS)
+export LDFLAGS_EXTRA := $(LDFLAGS)
+
+export MP_CONFIGFILE := <mpconfigport_coverage.h>
+CONFIGPORT := STRIP=true MICROPY_PY_BTREE=0 MICROPY_SSL_AXTLS=0 MICROPY_SSL_MBEDTLS=1 MICROPY_PY_JNI=1
+SKIP_TESTS := -e ussl_basic
+
+
+%:
+	dh $@ --with sphinxdoc
+
+%-arch:
+	dh $@
+
+%-indep:
+	dh $@ --with sphinxdoc
+
+clean:
+	dh $@
+
+override_dh_auto_clean-arch:
+	dh_auto_clean -a --sourcedirectory=ports/unix/
+	+$(MAKE) -C mpy-cross clean
+	rm -rf py/__pycache__
+
+override_dh_auto_clean-indep:
+	dh_auto_clean -i --sourcedirectory=docs/
+
+override_dh_auto_build-arch:
+	dh_auto_build -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT)
+
+override_dh_auto_build-indep: docs/build/html/
+
+docs/build/html/: docs/conf.py $(wildcard docs/*.rst docs/*/*.rst docs/*/*/*.rst)
+	python3 -m sphinx docs/ $@
+
+override_dh_auto_test-arch:
+	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="$(SKIP_TESTS)"
+	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="-d thread jni"
+	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--emit native $(SKIP_TESTS)"
+	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--via-mpy -d basics float micropython"
+	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--via-mpy --emit native -d basics float micropython"
+
+override_dh_auto_install-arch:
+	dh_auto_install -a --sourcedirectory=ports/unix/ -- PREFIX=/usr $(CONFIGPORT)

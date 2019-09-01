@@ -1,0 +1,15 @@
+diff --git a/py/py.mk b/py/py.mk
+index 3d8d849e2..66a7e6fbc 100644
+--- a/py/py.mk
++++ b/py/py.mk
+@@ -324,8 +324,8 @@ SRC_QSTR += $(SRC_MOD) $(filter-out $(SRC_QSTR_IGNORE),$(PY_CORE_O_BASENAME:.o=.
+ FORCE:
+ .PHONY: FORCE
+ 
+-$(HEADER_BUILD)/mpversion.h: FORCE | $(HEADER_BUILD)
+-	$(Q)$(PYTHON) $(PY_SRC)/makeversionhdr.py $@
++$(HEADER_BUILD)/mpversion.h: $(HEADER_BUILD) $(TOP)/debian/config/makedebversionhdr $(TOP)/debian/changelog
++	$(TOP)/debian/config/makedebversionhdr $@ $(TOP)/debian/changelog
+ 
+ # mpconfigport.mk is optional, but changes to it may drastically change
+ # overall config, so they need to be caught

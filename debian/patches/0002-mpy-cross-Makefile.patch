@@ -1,0 +1,13 @@
+diff --git a/mpy-cross/Makefile b/mpy-cross/Makefile
+index 4ff96fc80..48e531ee1 100644
+--- a/mpy-cross/Makefile
++++ b/mpy-cross/Makefile
+@@ -3,8 +3,6 @@
+ # TODO: Find a better way to be able to call this Makefile recursively.
+ ifneq ($(findstring undefine,$(.FEATURES)),)
+ override undefine COPT
+-override undefine CFLAGS_EXTRA
+-override undefine LDFLAGS_EXTRA
+ override undefine MICROPY_FORCE_32BIT
+ override undefine CROSS_COMPILE
+ override undefine FROZEN_DIR

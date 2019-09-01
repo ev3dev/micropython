@@ -1,0 +1,2 @@
+# we don't touch this dir
+source-contains-unsafe-symlink ports/esp32/*

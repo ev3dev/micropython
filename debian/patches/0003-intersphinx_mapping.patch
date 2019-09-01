@@ -1,0 +1,18 @@
+diff --git a/docs/conf.py b/docs/conf.py
+index 71e561c9c..d8022a380 100755
+--- a/docs/conf.py
++++ b/docs/conf.py
+@@ -15,6 +15,7 @@
+ 
+ import sys
+ import os
++import glob
+ 
+ # If extensions (or modules to document with autodoc) are in another directory,
+ # add these directories to sys.path here. If the directory is relative to the
+@@ -298,4 +299,4 @@ texinfo_documents = [
+ 
+ 
+ # Example configuration for intersphinx: refer to the Python standard library.
+-intersphinx_mapping = {'python': ('https://docs.python.org/3.5', None)}
++intersphinx_mapping = {'python': (glob.glob('/usr/share/doc/python3.*-doc/html')[-1], None)}

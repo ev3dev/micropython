@@ -1,0 +1,103 @@
+diff --git a/docs/library/lcd160cr.rst b/docs/library/lcd160cr.rst
+index bb8e6da22..e891c7ea4 100644
+--- a/docs/library/lcd160cr.rst
++++ b/docs/library/lcd160cr.rst
+@@ -6,9 +6,7 @@
+ 
+ This module provides control of the MicroPython LCD160CR display.
+ 
+-.. image:: http://micropython.org/resources/LCD160CRv10-persp.jpg
+-    :alt: LCD160CRv1.0 picture
+-    :width: 640px
++`LCD160CRv1.0 picture <http://micropython.org/resources/LCD160CRv10-persp.jpg>`__
+ 
+ Further resources are available via the following links:
+ 
+diff --git a/docs/pyboard/quickref.rst b/docs/pyboard/quickref.rst
+index b1195ce7c..f544613de 100644
+--- a/docs/pyboard/quickref.rst
++++ b/docs/pyboard/quickref.rst
+@@ -11,9 +11,7 @@ or `PYBLITEv1.0 <http://micropython.org/resources/pyblitev10-pinout.jpg>`__.
+ 
+ .. only:: not latex
+ 
+-   .. image:: http://micropython.org/resources/pybv11-pinout.jpg
+-      :alt: PYBv1.1 pinout
+-      :width: 700px
++   `PYBv1.1 pinout <http://micropython.org/resources/pybv11-pinout.jpg>`__
+ 
+ .. only:: latex
+ 
+diff --git a/docs/pyboard/tutorial/amp_skin.rst b/docs/pyboard/tutorial/amp_skin.rst
+index 697637f9d..947753bba 100644
+--- a/docs/pyboard/tutorial/amp_skin.rst
++++ b/docs/pyboard/tutorial/amp_skin.rst
+@@ -13,9 +13,7 @@ Soldering and using the AMP audio skin.
+ 
+ The following video shows how to solder the headers, microphone and speaker onto the AMP skin.
+ 
+-.. raw:: html
+-
+-    <iframe style="margin-left:3em;" width="560" height="315" src="http://www.youtube.com/embed/fjB1DuZRveo?rel=0" frameborder="0" allowfullscreen></iframe>
++`Micro Python Audio skin - soldering tutorial <http://www.youtube.com/embed/fjB1DuZRveo?rel=0>`__
+ 
+ For circuit schematics and datasheets for the components on the skin see :ref:`hardware_index`.
+ 
+diff --git a/docs/pyboard/tutorial/fading_led.rst b/docs/pyboard/tutorial/fading_led.rst
+index 8303c9603..53b09af69 100644
+--- a/docs/pyboard/tutorial/fading_led.rst
++++ b/docs/pyboard/tutorial/fading_led.rst
+@@ -5,7 +5,7 @@ In addition to turning LEDs on and off, it is also possible to control the brigh
+ 
+ .. only:: not latex
+ 
+-   .. image:: http://upload.wikimedia.org/wikipedia/commons/a/a9/Fade.gif
++  `Fade <http://upload.wikimedia.org/wikipedia/commons/a/a9/Fade.gif>`__
+ 
+ Components
+ ----------
+diff --git a/docs/pyboard/tutorial/lcd160cr_skin.rst b/docs/pyboard/tutorial/lcd160cr_skin.rst
+index fc9d63538..c12f4017f 100644
+--- a/docs/pyboard/tutorial/lcd160cr_skin.rst
++++ b/docs/pyboard/tutorial/lcd160cr_skin.rst
+@@ -3,9 +3,7 @@ The LCD160CR skin
+ 
+ This tutorial shows how to get started using the LCD160CR skin.
+ 
+-.. image:: http://micropython.org/resources/LCD160CRv10-positions.jpg
+-    :alt: LCD160CRv1.0 picture
+-    :width: 800px
++`LCD160CRv1.0 picture <http://micropython.org/resources/LCD160CRv10-positions.jpg>`__
+ 
+ For detailed documentation of the driver for the display see the
+ :mod:`lcd160cr` module.
+diff --git a/docs/pyboard/tutorial/lcd_skin.rst b/docs/pyboard/tutorial/lcd_skin.rst
+index 288ac1bf0..eda1f8616 100644
+--- a/docs/pyboard/tutorial/lcd_skin.rst
++++ b/docs/pyboard/tutorial/lcd_skin.rst
+@@ -14,9 +14,7 @@ Soldering and using the LCD and touch-sensor skin.
+ The following video shows how to solder the headers onto the LCD skin.
+ At the end of the video, it shows you how to correctly connect the LCD skin to the pyboard.
+ 
+-.. raw:: html
+-
+-    <iframe style="margin-left:3em;" width="560" height="315" src="http://www.youtube.com/embed/PowCzdLYbFM?rel=0" frameborder="0" allowfullscreen></iframe>
++`Micro Python - LCD skin soldering tutorial <http://www.youtube.com/embed/PowCzdLYbFM?rel=0>`__
+ 
+ For circuit schematics and datasheets for the components on the skin see :ref:`hardware_index`.
+ 
+diff --git a/docs/wipy/quickref.rst b/docs/wipy/quickref.rst
+index 7aa832fd2..83f5c2d56 100644
+--- a/docs/wipy/quickref.rst
++++ b/docs/wipy/quickref.rst
+@@ -3,9 +3,7 @@
+ Quick reference for the WiPy
+ ============================
+ 
+-.. image:: https://raw.githubusercontent.com/wipy/wipy/master/docs/PinOUT.png
+-    :alt: WiPy pinout and alternate functions table
+-    :width: 800px
++`WiPy pinout and alternate functions table <https://raw.githubusercontent.com/wipy/wipy/master/docs/PinOUT.png>`__
+ 
+ Below is a quick reference for CC3200/WiPy.  If it is your first time
+ working with this board please consider reading the following sections first:

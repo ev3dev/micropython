@@ -1,0 +1,5 @@
+micropython (1.11-1) unstable; urgency=medium
+
+  * Initial Release (closes: #926561)
+
+ -- Yangfl <mmyangfl@gmail.com>  Tue, 19 Nov 2019 22:09:47 +0800
