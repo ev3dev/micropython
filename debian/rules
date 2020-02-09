@@ -34,7 +34,10 @@ override_dh_auto_clean-arch:
 	rm -rf py/__pycache__
 
 override_dh_auto_clean-indep:
-	dh_auto_clean -i --sourcedirectory=docs/
+	-dh_auto_clean -i --sourcedirectory=docs/
+
+override_dh_auto_configure-arch:
+	dh_auto_build -a --sourcedirectory=mpy-cross/
 
 override_dh_auto_build-arch:
 	dh_auto_build -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT)

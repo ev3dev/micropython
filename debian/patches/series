@@ -4,3 +4,4 @@
 0004-privacy-breach-generic.patch
 0005-mpversion.patch
 0006-dlopen-libjvm-so.patch
+0007-extmod-extmod-mk.patch

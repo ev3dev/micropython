@@ -1,13 +1,22 @@
 diff --git a/mpy-cross/Makefile b/mpy-cross/Makefile
-index 4ff96fc80..48e531ee1 100644
+index 2116cc670..bad0ad37c 100644
 --- a/mpy-cross/Makefile
 +++ b/mpy-cross/Makefile
-@@ -3,8 +3,6 @@
- # TODO: Find a better way to be able to call this Makefile recursively.
- ifneq ($(findstring undefine,$(.FEATURES)),)
- override undefine COPT
--override undefine CFLAGS_EXTRA
--override undefine LDFLAGS_EXTRA
- override undefine MICROPY_FORCE_32BIT
- override undefine CROSS_COMPILE
- override undefine FROZEN_DIR
+@@ -19,7 +19,7 @@ INC += -I$(TOP)
+ # compiler settings
+ CWARN = -Wall -Werror
+ CWARN += -Wpointer-arith -Wuninitialized
+-CFLAGS = $(INC) $(CWARN) -std=gnu99 $(CFLAGS_MOD) $(COPT) $(CFLAGS_EXTRA)
++CFLAGS += $(INC) $(CWARN) -std=gnu99 $(CFLAGS_MOD) $(COPT) $(CFLAGS_EXTRA)
+ CFLAGS += -fdata-sections -ffunction-sections -fno-asynchronous-unwind-tables
+ 
+ # Debugging/Optimization
+@@ -42,7 +42,7 @@ else
+ # Use gcc syntax for map file
+ LDFLAGS_ARCH = -Wl,-Map=$@.map,--cref -Wl,--gc-sections
+ endif
+-LDFLAGS = $(LDFLAGS_MOD) $(LDFLAGS_ARCH) -lm $(LDFLAGS_EXTRA)
++LDFLAGS += $(LDFLAGS_MOD) $(LDFLAGS_ARCH) -lm $(LDFLAGS_EXTRA)
+ 
+ # source files
+ SRC_C = \
