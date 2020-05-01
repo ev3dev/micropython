@@ -1,0 +1,34 @@
+From 71ebd85bdd798fba7708913d7348585d7eea703d Mon Sep 17 00:00:00 2001
+From: yangfl <yangfl@users.noreply.github.com>
+Date: Fri, 1 May 2020 18:28:00 +0800
+Subject: [PATCH 2/2] tests/thread/thread_stacksize1.py: increase stack size
+ for cpython
+
+On arm64
+
+  >>> _thread.stack_size(32*1024)
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+  ValueError: size not valid: 32768 bytes
+
+Increase to 512k since on modern Linux, the default stack size is usually 8MB.
+---
+ tests/thread/thread_stacksize1.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/thread/thread_stacksize1.py b/tests/thread/thread_stacksize1.py
+index 62b6e5e40..35585e190 100644
+--- a/tests/thread/thread_stacksize1.py
++++ b/tests/thread/thread_stacksize1.py
+@@ -9,7 +9,7 @@ import _thread
+ if sys.implementation.name == 'micropython':
+     sz = 2 * 1024
+ else:
+-    sz = 32 * 1024
++    sz = 512 * 1024
+ 
+ def foo():
+     pass
+-- 
+2.26.2
+

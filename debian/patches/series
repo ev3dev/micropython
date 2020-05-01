@@ -5,3 +5,5 @@
 0005-mpversion.patch
 0006-dlopen-libjvm-so.patch
 0007-extmod-extmod-mk.patch
+9001-py-mkrules.mk-workaround-fused-multiply-add-inaccura.patch
+9002-tests-thread-thread_stacksize1.py-increase-stack-siz.patch

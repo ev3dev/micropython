@@ -3,7 +3,7 @@ Maintainer: Yangfl <mmyangfl@gmail.com>
 Section: python
 Priority: optional
 Build-Depends:
- debhelper-compat (= 12),
+ debhelper-compat (= 13),
  python3,
 Build-Depends-Arch:
  pkg-config,
