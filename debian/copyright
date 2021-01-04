@@ -2,6 +2,7 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: micropython
 Upstream-Contact: Damien P. George <dpg39@cam.ac.uk>
 Source: https://github.com/micropython/micropython.git/
+Files-Excluded: ports/cc3200/bootmgr/relocator/relocator.bin
 
 Files: *
 Copyright: 2013-2019 Damien P. George <dpg39@cam.ac.uk>

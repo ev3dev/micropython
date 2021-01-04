@@ -1,3 +1,5 @@
+!*
+
 # Ignore generated files
 *.deb
 *.dsc
@@ -8,13 +10,15 @@
 
 # Ignore files generated during build
 files
+autoreconf.*
 *.substvars
 *.log
 *.debhelper
 *-stamp
-*/
+/*/
 !missing-sources/
 !patches/
+!patches/*.patch
 !source/
 !tests/
 !upstream/

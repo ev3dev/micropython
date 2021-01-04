@@ -1,0 +1,28 @@
+From 260ef00a0f1cd917e569dee87c2fa01a5b0f3fac Mon Sep 17 00:00:00 2001
+From: yangfl <yangfl@users.noreply.github.com>
+Date: Mon, 4 Jan 2021 23:07:33 +0800
+Subject: [PATCH 05/10] unix/modjni: Try loading default-java
+
+---
+ ports/unix/modjni.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/ports/unix/modjni.c b/ports/unix/modjni.c
+index 74e7221de..697126a7a 100644
+--- a/ports/unix/modjni.c
++++ b/ports/unix/modjni.c
+@@ -599,7 +599,10 @@ STATIC void create_jvm(void) {
+ 
+     void *libjvm = dlopen(LIBJVM_SO, RTLD_NOW | RTLD_GLOBAL);
+     if (!libjvm) {
+-        mp_raise_msg(&mp_type_OSError, MP_ERROR_TEXT("unable to load libjvm.so, use LD_LIBRARY_PATH"));
++        void *libjvm = dlopen("/usr/lib/jvm/default-java/lib/server/" LIBJVM_SO, RTLD_NOW | RTLD_GLOBAL);
++        if (!libjvm) {
++            mp_raise_msg(&mp_type_OSError, MP_ERROR_TEXT("unable to load libjvm.so, use LD_LIBRARY_PATH"));
++        }
+     }
+     int (*_JNI_CreateJavaVM)(void *, void **, void *) = dlsym(libjvm, "JNI_CreateJavaVM");
+ 
+-- 
+2.30.0
+

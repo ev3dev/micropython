@@ -1,0 +1,25 @@
+From 013fc7d8fb8ec7f5a53e54bfe0028fbede0a516a Mon Sep 17 00:00:00 2001
+From: yangfl <yangfl@users.noreply.github.com>
+Date: Mon, 4 Jan 2021 23:22:08 +0800
+Subject: [PATCH 10/10] unix/modjni: Add missing const
+
+---
+ ports/unix/modjni.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ports/unix/modjni.c b/ports/unix/modjni.c
+index 697126a7a..37311373e 100644
+--- a/ports/unix/modjni.c
++++ b/ports/unix/modjni.c
+@@ -378,7 +378,7 @@ STATIC const char *strprev(const char *s, char c) {
+ 
+ STATIC bool py2jvalue(const char **jtypesig, mp_obj_t arg, jvalue *out) {
+     const char *arg_type = *jtypesig;
+-    mp_obj_type_t *type = mp_obj_get_type(arg);
++    const mp_obj_type_t *type = mp_obj_get_type(arg);
+ 
+     if (type == &mp_type_str) {
+         if (IMATCH(arg_type, "java.lang.String") || IMATCH(arg_type, "java.lang.Object")) {
+-- 
+2.30.0
+

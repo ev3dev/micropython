@@ -1,8 +1,17 @@
+From 9717338f1917fa5db63fe7c9758639417ab06f61 Mon Sep 17 00:00:00 2001
+From: yangfl <yangfl@users.noreply.github.com>
+Date: Mon, 4 Jan 2021 23:09:41 +0800
+Subject: [PATCH 06/10] extmod: Use system mbedtls
+
+---
+ extmod/extmod.mk | 77 ++----------------------------------------------
+ 1 file changed, 2 insertions(+), 75 deletions(-)
+
 diff --git a/extmod/extmod.mk b/extmod/extmod.mk
-index 69d8cfad3..25a8feac7 100644
+index b000b058d..a3b858273 100644
 --- a/extmod/extmod.mk
 +++ b/extmod/extmod.mk
-@@ -64,81 +64,8 @@ SRC_MOD += $(addprefix $(AXTLS_DIR)/,\
+@@ -66,81 +66,8 @@ SRC_MOD += $(addprefix $(AXTLS_DIR)/,\
  	crypto/sha1.c \
  	)
  else ifeq ($(MICROPY_SSL_MBEDTLS),1)
@@ -86,3 +95,6 @@ index 69d8cfad3..25a8feac7 100644
  endif
  endif
  
+-- 
+2.30.0
+

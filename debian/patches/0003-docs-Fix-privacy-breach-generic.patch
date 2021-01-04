@@ -1,5 +1,20 @@
+From 6cb70649248e53cbb458b6fd3b3b618cbce5544e Mon Sep 17 00:00:00 2001
+From: yangfl <yangfl@users.noreply.github.com>
+Date: Mon, 4 Jan 2021 23:05:30 +0800
+Subject: [PATCH 03/10] docs: Fix privacy-breach-generic
+
+---
+ docs/library/lcd160cr.rst               | 4 +---
+ docs/pyboard/quickref.rst               | 4 +---
+ docs/pyboard/tutorial/amp_skin.rst      | 4 +---
+ docs/pyboard/tutorial/fading_led.rst    | 2 +-
+ docs/pyboard/tutorial/lcd160cr_skin.rst | 4 +---
+ docs/pyboard/tutorial/lcd_skin.rst      | 4 +---
+ docs/wipy/quickref.rst                  | 4 +---
+ 7 files changed, 7 insertions(+), 19 deletions(-)
+
 diff --git a/docs/library/lcd160cr.rst b/docs/library/lcd160cr.rst
-index bb8e6da22..e891c7ea4 100644
+index 85e4b8f07..83f329880 100644
 --- a/docs/library/lcd160cr.rst
 +++ b/docs/library/lcd160cr.rst
 @@ -6,9 +6,7 @@
@@ -14,7 +29,7 @@ index bb8e6da22..e891c7ea4 100644
  Further resources are available via the following links:
  
 diff --git a/docs/pyboard/quickref.rst b/docs/pyboard/quickref.rst
-index b1195ce7c..f544613de 100644
+index 3dbd09304..2ee1aaba7 100644
 --- a/docs/pyboard/quickref.rst
 +++ b/docs/pyboard/quickref.rst
 @@ -11,9 +11,7 @@ or `PYBLITEv1.0 <http://micropython.org/resources/pyblitev10-pinout.jpg>`__.
@@ -29,7 +44,7 @@ index b1195ce7c..f544613de 100644
  .. only:: latex
  
 diff --git a/docs/pyboard/tutorial/amp_skin.rst b/docs/pyboard/tutorial/amp_skin.rst
-index 697637f9d..947753bba 100644
+index bcb583261..cb637a841 100644
 --- a/docs/pyboard/tutorial/amp_skin.rst
 +++ b/docs/pyboard/tutorial/amp_skin.rst
 @@ -13,9 +13,7 @@ Soldering and using the AMP audio skin.
@@ -44,7 +59,7 @@ index 697637f9d..947753bba 100644
  For circuit schematics and datasheets for the components on the skin see :ref:`hardware_index`.
  
 diff --git a/docs/pyboard/tutorial/fading_led.rst b/docs/pyboard/tutorial/fading_led.rst
-index 8303c9603..53b09af69 100644
+index 79648bee1..007d5a164 100644
 --- a/docs/pyboard/tutorial/fading_led.rst
 +++ b/docs/pyboard/tutorial/fading_led.rst
 @@ -5,7 +5,7 @@ In addition to turning LEDs on and off, it is also possible to control the brigh
@@ -87,7 +102,7 @@ index 288ac1bf0..eda1f8616 100644
  For circuit schematics and datasheets for the components on the skin see :ref:`hardware_index`.
  
 diff --git a/docs/wipy/quickref.rst b/docs/wipy/quickref.rst
-index 7aa832fd2..83f5c2d56 100644
+index a22ea45b5..ffbadb5d2 100644
 --- a/docs/wipy/quickref.rst
 +++ b/docs/wipy/quickref.rst
 @@ -3,9 +3,7 @@
@@ -101,3 +116,6 @@ index 7aa832fd2..83f5c2d56 100644
  
  Below is a quick reference for CC3200/WiPy.  If it is your first time
  working with this board please consider reading the following sections first:
+-- 
+2.30.0
+

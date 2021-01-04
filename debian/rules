@@ -11,23 +11,22 @@ export BUILD_VERBOSE = 1
 export CFLAGS_EXTRA := $(CPPFLAGS) $(CFLAGS)
 export LDFLAGS_EXTRA := $(LDFLAGS)
 
-export MP_CONFIGFILE := <mpconfigport_coverage.h>
 CONFIGPORT := STRIP=true MICROPY_PY_BTREE=0 MICROPY_SSL_AXTLS=0 MICROPY_SSL_MBEDTLS=1 MICROPY_PY_JNI=1
 
 include /usr/share/dpkg/architecture.mk
 
-SKIP_TESTS := -e '(?:ussl_basic|mpy_native)'
 HAVE_NATIVE :=
-ifeq ($(DEB_HOST_ARCH),amd64)
-  SKIP_TESTS := -e ussl_basic
-  HAVE_NATIVE := 1
-else ifeq ($(DEB_HOST_ARCH),i386)
-  HAVE_NATIVE := 1
-else ifeq ($(DEB_HOST_ARCH),armhf)
-  HAVE_NATIVE := 1
-else ifeq ($(DEB_HOST_ARCH),armel)
+ifneq (,$(filter $(DEB_HOST_ARCH),amd64 i386 armhf armel))
   HAVE_NATIVE := 1
 endif
+
+# https://github.com/micropython/micropython/issues/6750
+SKIP_TESTS := ussl_basic urandom_basic import_pkg7
+ifneq ($(DEB_HOST_ARCH),amd64)
+  SKIP_TESTS += mpy_native
+endif
+
+SKIP_TESTS_ARGS := -e '(?:$(subst $(eval) ,|,$(SKIP_TESTS)))'
 
 
 %:
@@ -62,10 +61,10 @@ docs/build/html/: docs/conf.py $(wildcard docs/*.rst docs/*/*.rst docs/*/*/*.rst
 	python3 -m sphinx docs/ $@
 
 override_dh_auto_test-arch:
-	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="$(SKIP_TESTS)"
+	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="$(SKIP_TESTS_ARGS)"
 	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="-d thread jni"
 ifdef HAVE_NATIVE
-	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--emit native $(SKIP_TESTS)"
+	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--emit native $(SKIP_TESTS_ARGS)"
 endif
 	dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--via-mpy -d basics float micropython"
 ifdef HAVE_NATIVE

@@ -1,5 +1,14 @@
+From 5d167da4e1fe1808442b88d5282ede75e4dc20b4 Mon Sep 17 00:00:00 2001
+From: yangfl <yangfl@users.noreply.github.com>
+Date: Mon, 4 Jan 2021 23:04:04 +0800
+Subject: [PATCH 02/10] docs: Use local intersphinx
+
+---
+ docs/conf.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/docs/conf.py b/docs/conf.py
-index 71e561c9c..d8022a380 100755
+index dd6cc31fb..650592a20 100755
 --- a/docs/conf.py
 +++ b/docs/conf.py
 @@ -15,6 +15,7 @@
@@ -16,3 +25,6 @@ index 71e561c9c..d8022a380 100755
  # Example configuration for intersphinx: refer to the Python standard library.
 -intersphinx_mapping = {'python': ('https://docs.python.org/3.5', None)}
 +intersphinx_mapping = {'python': (glob.glob('/usr/share/doc/python3.*-doc/html')[-1], None)}
+-- 
+2.30.0
+
