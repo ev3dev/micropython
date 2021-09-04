@@ -1,4 +1,4 @@
-From 412ab403ee2dd4a3a93aa6fb698505e2d7764900 Mon Sep 17 00:00:00 2001
+From cb1ccf8444104ca31749d533a7b3a6f16795fb13 Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Mon, 4 Jan 2021 23:03:06 +0800
 Subject: [PATCH 01/10] unix: Fix Makefile
@@ -9,7 +9,7 @@ Subject: [PATCH 01/10] unix: Fix Makefile
  2 files changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/mpy-cross/Makefile b/mpy-cross/Makefile
-index 971f2f81a..ee1a11efc 100644
+index 2189dff90..4b6e03df8 100644
 --- a/mpy-cross/Makefile
 +++ b/mpy-cross/Makefile
 @@ -19,7 +19,7 @@ INC += -I$(TOP)
@@ -31,7 +31,7 @@ index 971f2f81a..ee1a11efc 100644
  # source files
  SRC_C = \
 diff --git a/ports/unix/Makefile b/ports/unix/Makefile
-index 6a936a242..95ba6c639 100644
+index bf9d290ab..f11facf83 100644
 --- a/ports/unix/Makefile
 +++ b/ports/unix/Makefile
 @@ -41,6 +41,9 @@ INC += -I$(BUILD)
@@ -44,7 +44,7 @@ index 6a936a242..95ba6c639 100644
  
  # Debugging/Optimization
  ifdef DEBUG
-@@ -214,7 +217,7 @@ endif
+@@ -215,7 +218,7 @@ endif
  
  ifeq ($(MICROPY_PY_JNI),1)
  # Path for 64-bit OpenJDK, should be adjusted for other JDKs
@@ -53,15 +53,15 @@ index 6a936a242..95ba6c639 100644
  SRC_MOD += modjni.c
  endif
  
-@@ -294,7 +297,7 @@ include $(TOP)/py/mkrules.mk
+@@ -307,7 +310,7 @@ include $(TOP)/py/mkrules.mk
  
- test: $(PROG) $(TOP)/tests/run-tests
+ test: $(PROG) $(TOP)/tests/run-tests.py
  	$(eval DIRNAME=ports/$(notdir $(CURDIR)))
--	cd $(TOP)/tests && MICROPY_MICROPYTHON=../$(DIRNAME)/$(PROG) ./run-tests
-+	cd $(TOP)/tests && MICROPY_MICROPYTHON=../$(DIRNAME)/$(PROG) ./run-tests $(TESTS_ARGS)
+-	cd $(TOP)/tests && MICROPY_MICROPYTHON=../$(DIRNAME)/$(PROG) ./run-tests.py
++	cd $(TOP)/tests && MICROPY_MICROPYTHON=../$(DIRNAME)/$(PROG) ./run-tests.py $(TESTS_ARGS)
  
- test_full: $(PROG) $(TOP)/tests/run-tests
+ test_full: $(PROG) $(TOP)/tests/run-tests.py
  	$(eval DIRNAME=ports/$(notdir $(CURDIR)))
 -- 
-2.30.0
+2.33.0
 

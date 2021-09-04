@@ -1,4 +1,4 @@
-From 40ff2332a3885f605229d635586d65315ca0fe6f Mon Sep 17 00:00:00 2001
+From d773c2419340b2159a709ac5d6b137127097ed02 Mon Sep 17 00:00:00 2001
 From: Damien George <damien.p.george@gmail.com>
 Date: Mon, 11 May 2020 11:32:13 +1000
 Subject: [PATCH 08/10] samd/Makefile: Include ldexp in build if needed by
@@ -9,17 +9,17 @@ Subject: [PATCH 08/10] samd/Makefile: Include ldexp in build if needed by
  1 file changed, 1 insertion(+)
 
 diff --git a/ports/samd/Makefile b/ports/samd/Makefile
-index ffd0f06a3..9fbce0289 100644
+index a84fc3b12..9de3bf496 100644
 --- a/ports/samd/Makefile
 +++ b/ports/samd/Makefile
-@@ -58,6 +58,7 @@ SRC_C = \
+@@ -69,6 +69,7 @@ SRC_C = \
  	lib/libm/fmodf.c \
  	lib/libm/math.c \
  	lib/libm/nearbyintf.c \
 +	lib/libm/sf_ldexp.c \
- 	lib/mp-readline/readline.c \
  	lib/tinyusb/src/class/cdc/cdc_device.c \
  	lib/tinyusb/src/common/tusb_fifo.c \
+ 	lib/tinyusb/src/device/usbd.c \
 -- 
-2.30.0
+2.33.0
 
