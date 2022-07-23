@@ -8,3 +8,4 @@
 0008-samd-Makefile-Include-ldexp-in-build-if-needed-by-fl.patch
 0009-py-parsenum-Improve-parsing-of-floats-with-large-num.patch
 0010-unix-modjni-Add-missing-const.patch
+fixup-missing-headers.patch

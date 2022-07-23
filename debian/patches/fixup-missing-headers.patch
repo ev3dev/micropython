@@ -1,0 +1,12 @@
+diff --git a/extmod/modussl_mbedtls.c b/extmod/modussl_mbedtls.c
+index 44668ae63..153cc7e43 100644
+--- a/extmod/modussl_mbedtls.c
++++ b/extmod/modussl_mbedtls.c
+@@ -26,6 +26,7 @@
+  */
+ 
+ #include "py/mpconfig.h"
++#include "py/mphal.h"
+ #if MICROPY_PY_USSL && MICROPY_SSL_MBEDTLS
+ 
+ #include <stdio.h>

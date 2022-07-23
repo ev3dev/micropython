@@ -1,9 +1,9 @@
 #!/usr/bin/make -f
 #export DH_VERBOSE = 1
 
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all,-format
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
-export DEB_CFLAGS_MAINT_APPEND  = -Wformat -Werror=format-security -Wno-error=maybe-uninitialized
+export DEB_CFLAGS_MAINT_APPEND  = -Wformat
 export DEB_LDFLAGS_MAINT_APPEND =
 
 export BUILD_VERBOSE = 1
@@ -20,8 +20,7 @@ ifneq (,$(filter $(DEB_HOST_ARCH),amd64 i386 armhf armel))
   HAVE_NATIVE := 1
 endif
 
-# https://github.com/micropython/micropython/issues/6750
-SKIP_TESTS := ussl_basic urandom_basic import_pkg7
+SKIP_TESTS := ussl_basic
 ifneq ($(DEB_HOST_ARCH),amd64)
   SKIP_TESTS += mpy_native
 endif
