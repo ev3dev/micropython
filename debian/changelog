@@ -1,3 +1,11 @@
+micropython (1.17+ds-1.1) unstable; urgency=high
+
+  * Non-maintainer upload.
+  * debian/rules: Circumvent FTBFS with gcc 11 using
+    -Wno-error=maybe-uninitialized cflag. (Closes: #994239)
+
+ -- Boyuan Yang <byang@debian.org>  Wed, 10 Nov 2021 15:51:19 -0500
+
 micropython (1.17+ds-1) unstable; urgency=medium
 
   * New upstream release
