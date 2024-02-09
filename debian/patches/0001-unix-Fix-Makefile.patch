@@ -1,67 +1,44 @@
-From cb1ccf8444104ca31749d533a7b3a6f16795fb13 Mon Sep 17 00:00:00 2001
+From 992b0f34cde22851bc6fe99a5fcfad2a96152c2b Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
-Date: Mon, 4 Jan 2021 23:03:06 +0800
-Subject: [PATCH 01/10] unix: Fix Makefile
+Date: Tue, 8 Aug 2023 04:23:14 +0800
+Subject: [PATCH 1/7] unix: Fix Makefile
 
 ---
- mpy-cross/Makefile  | 4 ++--
  ports/unix/Makefile | 7 +++++--
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/mpy-cross/Makefile b/mpy-cross/Makefile
-index 2189dff90..4b6e03df8 100644
---- a/mpy-cross/Makefile
-+++ b/mpy-cross/Makefile
-@@ -19,7 +19,7 @@ INC += -I$(TOP)
- # compiler settings
- CWARN = -Wall -Werror
- CWARN += -Wextra -Wno-unused-parameter -Wpointer-arith
--CFLAGS = $(INC) $(CWARN) -std=gnu99 $(CFLAGS_MOD) $(COPT) $(CFLAGS_EXTRA)
-+CFLAGS += $(INC) $(CWARN) -std=gnu99 $(CFLAGS_MOD) $(COPT) $(CFLAGS_EXTRA)
- CFLAGS += -fdata-sections -ffunction-sections -fno-asynchronous-unwind-tables
- 
- # Debugging/Optimization
-@@ -42,7 +42,7 @@ else
- # Use gcc syntax for map file
- LDFLAGS_ARCH = -Wl,-Map=$@.map,--cref -Wl,--gc-sections
- endif
--LDFLAGS = $(LDFLAGS_MOD) $(LDFLAGS_ARCH) -lm $(LDFLAGS_EXTRA)
-+LDFLAGS += $(LDFLAGS_MOD) $(LDFLAGS_ARCH) -lm $(LDFLAGS_EXTRA)
- 
- # source files
- SRC_C = \
 diff --git a/ports/unix/Makefile b/ports/unix/Makefile
-index bf9d290ab..f11facf83 100644
+index d5bd6d409..870ebda68 100644
 --- a/ports/unix/Makefile
 +++ b/ports/unix/Makefile
-@@ -41,6 +41,9 @@ INC += -I$(BUILD)
+@@ -47,6 +47,9 @@ INC += -I$(BUILD)
  CWARN = -Wall -Werror
  CWARN += -Wextra -Wno-unused-parameter -Wpointer-arith -Wdouble-promotion -Wfloat-conversion
- CFLAGS += $(INC) $(CWARN) -std=gnu99 -DUNIX $(CFLAGS_MOD) $(COPT) -I$(VARIANT_DIR) $(CFLAGS_EXTRA)
+ CFLAGS += $(INC) $(CWARN) -std=gnu99 -DUNIX $(COPT) -I$(VARIANT_DIR) $(CFLAGS_EXTRA)
 +ifdef MP_CONFIGFILE
 +CFLAGS += -DMP_CONFIGFILE="$(MP_CONFIGFILE)"
 +endif
  
  # Debugging/Optimization
  ifdef DEBUG
-@@ -215,7 +218,7 @@ endif
+@@ -190,7 +193,7 @@ endif
  
  ifeq ($(MICROPY_PY_JNI),1)
  # Path for 64-bit OpenJDK, should be adjusted for other JDKs
--CFLAGS_MOD += -I/usr/lib/jvm/java-7-openjdk-amd64/include -DMICROPY_PY_JNI=1
-+CFLAGS_MOD += -I/usr/lib/jvm/default-java/include -I/usr/lib/jvm/default-java/include/linux -DMICROPY_PY_JNI=1
- SRC_MOD += modjni.c
+-CFLAGS += -I/usr/lib/jvm/java-7-openjdk-amd64/include -DMICROPY_PY_JNI=1
++CFLAGS += -I/usr/lib/jvm/default-java/include -I/usr/lib/jvm/default-java/include/linux -DMICROPY_PY_JNI=1
  endif
  
-@@ -307,7 +310,7 @@ include $(TOP)/py/mkrules.mk
+ # source files
+@@ -256,7 +259,7 @@ include $(TOP)/py/mkrules.mk
  
- test: $(PROG) $(TOP)/tests/run-tests.py
+ test: $(BUILD)/$(PROG) $(TOP)/tests/run-tests.py
  	$(eval DIRNAME=ports/$(notdir $(CURDIR)))
--	cd $(TOP)/tests && MICROPY_MICROPYTHON=../$(DIRNAME)/$(PROG) ./run-tests.py
-+	cd $(TOP)/tests && MICROPY_MICROPYTHON=../$(DIRNAME)/$(PROG) ./run-tests.py $(TESTS_ARGS)
+-	cd $(TOP)/tests && MICROPY_MICROPYTHON=../$(DIRNAME)/$(BUILD)/$(PROG) ./run-tests.py
++	cd $(TOP)/tests && MICROPY_MICROPYTHON=../$(DIRNAME)/$(BUILD)/$(PROG) ./run-tests.py $(TESTS_ARGS)
  
- test_full: $(PROG) $(TOP)/tests/run-tests.py
+ test_full: $(BUILD)/$(PROG) $(TOP)/tests/run-tests.py
  	$(eval DIRNAME=ports/$(notdir $(CURDIR)))
 -- 
-2.33.0
+2.43.0
 

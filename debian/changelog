@@ -1,3 +1,13 @@
+micropython (1.22.1+ds-1) unstable; urgency=medium
+
+  * New upstream release
+    * Fix FTBFS with gcc 13 (Closes: #1042992)
+  * Enable manifest to ship uasyncio (Closes: #1043530)
+  * Disable all tests due to buggy code quality
+  * Bump Standards-Version to 4.6.2
+
+ -- Yangfl <mmyangfl@gmail.com>  Fri, 09 Feb 2024 21:23:24 +0800
+
 micropython (1.19.1+ds-1) unstable; urgency=medium
 
   * New upstream release

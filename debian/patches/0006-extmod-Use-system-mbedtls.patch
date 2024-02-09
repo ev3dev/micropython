@@ -1,23 +1,27 @@
-From 9717338f1917fa5db63fe7c9758639417ab06f61 Mon Sep 17 00:00:00 2001
+From 8a3f815ccb5abfaaaf44fcd18f553e9ef64db0ea Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
-Date: Mon, 4 Jan 2021 23:09:41 +0800
-Subject: [PATCH 06/10] extmod: Use system mbedtls
+Date: Fri, 9 Feb 2024 21:29:32 +0800
+Subject: [PATCH 6/7] extmod: Use system mbedtls
 
 ---
- extmod/extmod.mk | 77 ++----------------------------------------------
- 1 file changed, 2 insertions(+), 75 deletions(-)
+ extmod/extmod.mk | 81 ++----------------------------------------------
+ 1 file changed, 2 insertions(+), 79 deletions(-)
 
 diff --git a/extmod/extmod.mk b/extmod/extmod.mk
-index b000b058d..a3b858273 100644
+index 9b1e51718..e70142fce 100644
 --- a/extmod/extmod.mk
 +++ b/extmod/extmod.mk
-@@ -66,81 +66,8 @@ SRC_MOD += $(addprefix $(AXTLS_DIR)/,\
+@@ -227,85 +227,8 @@ SRC_THIRDPARTY_C += $(addprefix $(AXTLS_DIR)/,\
  	crypto/sha1.c \
  	)
  else ifeq ($(MICROPY_SSL_MBEDTLS),1)
 -MBEDTLS_DIR = lib/mbedtls
--CFLAGS_MOD += -DMICROPY_SSL_MBEDTLS=1 -I$(TOP)/$(MBEDTLS_DIR)/include
--SRC_MOD += $(addprefix $(MBEDTLS_DIR)/library/,\
+-MBEDTLS_CONFIG_FILE ?= \"mbedtls/mbedtls_config.h\"
+-GIT_SUBMODULES += $(MBEDTLS_DIR)
+-CFLAGS_EXTMOD += -DMBEDTLS_CONFIG_FILE=$(MBEDTLS_CONFIG_FILE)
+-CFLAGS_EXTMOD += -DMICROPY_SSL_MBEDTLS=1 -I$(TOP)/$(MBEDTLS_DIR)/include
+-SRC_THIRDPARTY_C += lib/mbedtls_errors/mp_mbedtls_errors.c
+-SRC_THIRDPARTY_C += $(addprefix $(MBEDTLS_DIR)/library/,\
 -	aes.c \
 -	aesni.c \
 -	arc4.c \
@@ -45,7 +49,6 @@ index b000b058d..a3b858273 100644
 -	ecp_curves.c \
 -	entropy.c \
 -	entropy_poll.c \
--	error.c \
 -	gcm.c \
 -	havege.c \
 -	hmac_drbg.c \
@@ -53,7 +56,6 @@ index b000b058d..a3b858273 100644
 -	md4.c \
 -	md5.c \
 -	md.c \
--	md_wrap.c \
 -	oid.c \
 -	padlock.c \
 -	pem.c \
@@ -78,9 +80,11 @@ index b000b058d..a3b858273 100644
 -	ssl_cli.c \
 -	ssl_cookie.c \
 -	ssl_srv.c \
+-	ssl_msg.c \
 -	ssl_ticket.c \
 -	ssl_tls.c \
 -	timing.c \
+-	constant_time.c \
 -	x509.c \
 -	x509_create.c \
 -	x509_crl.c \
@@ -90,11 +94,11 @@ index b000b058d..a3b858273 100644
 -	x509write_csr.c \
 -	xtea.c \
 -	)
-+CFLAGS_MOD += -DMICROPY_SSL_MBEDTLS=1
-+LDFLAGS_MOD += -lmbedx509 -lmbedtls -lmbedcrypto
++CFLAGS_EXTMOD += -DMICROPY_SSL_MBEDTLS=1
++LDFLAGS_EXTMOD += -lmbedx509 -lmbedtls -lmbedcrypto
  endif
  endif
  
 -- 
-2.30.0
+2.43.0
 

@@ -4,8 +4,4 @@
 0004-py-py.mk-Use-fixed-mpversion.patch
 0005-unix-modjni-Try-loading-default-java.patch
 0006-extmod-Use-system-mbedtls.patch
-0007-py-parsenum-Implement-exact-float-parsing-using-inte.patch
-0008-samd-Makefile-Include-ldexp-in-build-if-needed-by-fl.patch
-0009-py-parsenum-Improve-parsing-of-floats-with-large-num.patch
-0010-unix-modjni-Add-missing-const.patch
-fixup-missing-headers.patch
+0007-py-mkrules.mk-Workaround-missing-submodules-dir.patch
