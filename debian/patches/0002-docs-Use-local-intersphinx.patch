@@ -1,4 +1,4 @@
-From 546f79fe34b244aa60b55a7ed61f23db0afbfbaf Mon Sep 17 00:00:00 2001
+From a02c0e6085f9f1079c512ed6a2b93fcf7ac084ff Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Fri, 9 Feb 2024 21:27:37 +0800
 Subject: [PATCH 2/7] docs: Use local intersphinx
@@ -8,7 +8,7 @@ Subject: [PATCH 2/7] docs: Use local intersphinx
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/docs/conf.py b/docs/conf.py
-index 728e3c428..d7a73c5ae 100755
+index 32cc2be10..ba83fbd10 100755
 --- a/docs/conf.py
 +++ b/docs/conf.py
 @@ -321,4 +321,4 @@ texinfo_documents = [
@@ -18,5 +18,5 @@ index 728e3c428..d7a73c5ae 100755
 -intersphinx_mapping = {"python": ("https://docs.python.org/3.5", None)}
 +intersphinx_mapping = {'python': ('/usr/share/doc/python3-doc/html', None)}
 -- 
-2.43.0
+2.45.2
 

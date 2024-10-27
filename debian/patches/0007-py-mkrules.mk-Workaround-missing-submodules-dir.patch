@@ -1,4 +1,4 @@
-From d6fca43a353b59980011456dad901537206169d4 Mon Sep 17 00:00:00 2001
+From 59156fc787249a13d0a80cab9cb402137a449962 Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Fri, 9 Feb 2024 21:55:27 +0800
 Subject: [PATCH 7/7] py/mkrules.mk: Workaround missing submodules dir
@@ -8,7 +8,7 @@ Subject: [PATCH 7/7] py/mkrules.mk: Workaround missing submodules dir
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/py/mkrules.mk b/py/mkrules.mk
-index 30483feb5..4287056f1 100644
+index 0dc1cdfe1..37ad7ca87 100644
 --- a/py/mkrules.mk
 +++ b/py/mkrules.mk
 @@ -212,7 +212,7 @@ MANIFEST_VARIABLES = $(foreach var,$(filter MICROPY_MANIFEST_%, $(.VARIABLES)),-
@@ -21,5 +21,5 @@ index 30483feb5..4287056f1 100644
  endif
  
 -- 
-2.43.0
+2.45.2
 

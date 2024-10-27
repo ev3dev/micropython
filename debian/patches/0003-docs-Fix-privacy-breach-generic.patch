@@ -1,4 +1,4 @@
-From 463ebb06c560de6830e2af0cdd23c96d53affcb8 Mon Sep 17 00:00:00 2001
+From 4dc252fae48795c756346477a613db4a18e9dc94 Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Mon, 4 Jan 2021 23:05:30 +0800
 Subject: [PATCH 3/7] docs: Fix privacy-breach-generic
@@ -102,7 +102,7 @@ index 4df004160..f94deeda6 100644
  For circuit schematics and datasheets for the components on the skin see :ref:`hardware_index`.
  
 diff --git a/docs/wipy/quickref.rst b/docs/wipy/quickref.rst
-index 4c3b969bd..9a61086cd 100644
+index 9068ee8a3..e2d2e4249 100644
 --- a/docs/wipy/quickref.rst
 +++ b/docs/wipy/quickref.rst
 @@ -3,9 +3,7 @@
@@ -117,5 +117,5 @@ index 4c3b969bd..9a61086cd 100644
  Below is a quick reference for CC3200/WiPy.  If it is your first time
  working with this board please consider reading the following sections first:
 -- 
-2.43.0
+2.45.2
 

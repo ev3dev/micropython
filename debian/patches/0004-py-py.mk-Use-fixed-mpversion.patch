@@ -1,4 +1,4 @@
-From 80ef4a3bd28876cfa2b11a64aa7d0c88567e09d5 Mon Sep 17 00:00:00 2001
+From aef0018c760a1507f84a21fa0427b9429ca5354d Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Mon, 4 Jan 2021 23:06:05 +0800
 Subject: [PATCH 4/7] py/py.mk: Use fixed mpversion
@@ -8,10 +8,10 @@ Subject: [PATCH 4/7] py/py.mk: Use fixed mpversion
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/py/py.mk b/py/py.mk
-index ffb853c65..d83cc5e19 100644
+index 2e7ffe990..f3dcf93d6 100644
 --- a/py/py.mk
 +++ b/py/py.mk
-@@ -214,8 +214,8 @@ SRC_QSTR += $(filter-out $(SRC_QSTR_IGNORE),$(PY_CORE_O_BASENAME:.o=.c))
+@@ -224,8 +224,8 @@ SRC_QSTR += $(filter-out $(SRC_QSTR_IGNORE),$(PY_CORE_O_BASENAME:.o=.c))
  FORCE:
  .PHONY: FORCE
  
@@ -23,5 +23,5 @@ index ffb853c65..d83cc5e19 100644
  # mpconfigport.mk is optional, but changes to it may drastically change
  # overall config, so they need to be caught
 -- 
-2.43.0
+2.45.2
 
