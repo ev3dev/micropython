@@ -5,3 +5,5 @@
 0005-unix-modjni-Try-loading-default-java.patch
 0006-extmod-Use-system-mbedtls.patch
 0007-py-mkrules.mk-Workaround-missing-submodules-dir.patch
+0008-extmod-modtls_mbedtls.c-Decrease-the-mbedTLS-DEBUG-l.patch
+mip.patch

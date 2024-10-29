@@ -18,6 +18,16 @@ CONFIGPORT := \
 
 include /usr/share/dpkg/architecture.mk
 
+ifeq ($(DEB_HOST_ARCH),i386)
+  # ../py/binary.c:161:5: error: invalid conversion from type ‘_Float16’ without option ‘-msse2’
+  CFLAGS_EXTRA += -DMICROPY_FLOAT_USE_NATIVE_FLT16=0
+endif
+
+ifeq ($(DEB_HOST_ARCH),x32)
+  # ../py/nlrx64.c:106: Error: operand type mismatch for `movq'
+  CFLAGS_EXTRA += -DMICROPY_NLR_SETJMP=1
+endif
+
 HAVE_NATIVE :=
 ifneq (,$(filter $(DEB_HOST_ARCH),amd64 i386 armhf armel))
   HAVE_NATIVE := 1
