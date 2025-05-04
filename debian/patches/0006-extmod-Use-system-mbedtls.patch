@@ -1,17 +1,17 @@
-From bc90575ddfa9d88b32542b6e2697d621eff77eb4 Mon Sep 17 00:00:00 2001
+From 53391ee2dac3a70ef32c4a2b3095c5354996c65a Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Fri, 9 Feb 2024 21:29:32 +0800
-Subject: [PATCH 6/7] extmod: Use system mbedtls
+Subject: [PATCH 6/8] extmod: Use system mbedtls
 
 ---
- extmod/extmod.mk | 86 ++----------------------------------------------
- 1 file changed, 2 insertions(+), 84 deletions(-)
+ extmod/extmod.mk | 87 ++----------------------------------------------
+ 1 file changed, 2 insertions(+), 85 deletions(-)
 
 diff --git a/extmod/extmod.mk b/extmod/extmod.mk
-index 514197d6b..fa4d84a29 100644
+index 859f610c9..7965f0578 100644
 --- a/extmod/extmod.mk
 +++ b/extmod/extmod.mk
-@@ -238,90 +238,8 @@ SRC_THIRDPARTY_C += $(addprefix $(AXTLS_DIR)/,\
+@@ -241,91 +241,8 @@ SRC_THIRDPARTY_C += $(addprefix $(AXTLS_DIR)/,\
  	crypto/sha1.c \
  	)
  else ifeq ($(MICROPY_SSL_MBEDTLS),1)
@@ -69,6 +69,7 @@ index 514197d6b..fa4d84a29 100644
 -	pkcs12.c \
 -	pkcs5.c \
 -	pkparse.c \
+-	pk_ecc.c \
 -	pk_wrap.c \
 -	pkwrite.c \
 -	platform.c \
@@ -105,5 +106,5 @@ index 514197d6b..fa4d84a29 100644
  endif
  
 -- 
-2.45.2
+2.47.2
 

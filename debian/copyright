@@ -5,7 +5,7 @@ Source: https://github.com/micropython/micropython.git/
 Files-Excluded: ports/cc3200/bootmgr/relocator/relocator.bin
 
 Files: *
-Copyright: 2013-2024 Damien P. George <dpg39@cam.ac.uk>
+Copyright: 2013-2025 Damien P. George <dpg39@cam.ac.uk>
 License: Expat
 
 Files: lib/cmsis/inc/*

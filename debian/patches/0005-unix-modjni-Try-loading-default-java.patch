@@ -1,7 +1,7 @@
-From 092fb0a475c3d4a6b9c800e79e2fdf93ed8b0e85 Mon Sep 17 00:00:00 2001
+From 276d44d8cbae597da5892fd64155c52f20453f6a Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Mon, 4 Jan 2021 23:07:33 +0800
-Subject: [PATCH 5/7] unix/modjni: Try loading default-java
+Subject: [PATCH 5/8] unix/modjni: Try loading default-java
 
 ---
  ports/unix/modjni.c | 5 ++++-
@@ -24,5 +24,5 @@ index dbce61aec..817d3f32a 100644
      int (*_JNI_CreateJavaVM)(void *, void **, void *) = dlsym(libjvm, "JNI_CreateJavaVM");
  
 -- 
-2.45.2
+2.47.2
 

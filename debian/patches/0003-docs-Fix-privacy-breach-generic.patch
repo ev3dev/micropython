@@ -1,7 +1,7 @@
-From 4dc252fae48795c756346477a613db4a18e9dc94 Mon Sep 17 00:00:00 2001
+From 7dbe0b66b217e4c25f201abbe50da6417ca56da4 Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Mon, 4 Jan 2021 23:05:30 +0800
-Subject: [PATCH 3/7] docs: Fix privacy-breach-generic
+Subject: [PATCH 3/8] docs: Fix privacy-breach-generic
 
 ---
  docs/library/lcd160cr.rst               | 4 +---
@@ -29,7 +29,7 @@ index 25903eb22..01d43b252 100644
  Further resources are available via the following links:
  
 diff --git a/docs/pyboard/quickref.rst b/docs/pyboard/quickref.rst
-index 62157bff0..962cc66ed 100644
+index 52ddc29b1..7e4c39419 100644
 --- a/docs/pyboard/quickref.rst
 +++ b/docs/pyboard/quickref.rst
 @@ -11,9 +11,7 @@ or `PYBLITEv1.0 <http://micropython.org/resources/pyblitev10-pinout.jpg>`__.
@@ -117,5 +117,5 @@ index 9068ee8a3..e2d2e4249 100644
  Below is a quick reference for CC3200/WiPy.  If it is your first time
  working with this board please consider reading the following sections first:
 -- 
-2.45.2
+2.47.2
 

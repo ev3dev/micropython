@@ -1,14 +1,14 @@
-From 554ccecd21bde3897872a5abd285463d8a630bf8 Mon Sep 17 00:00:00 2001
+From 938af7827295c021f9f68409fede3580cc38ca5e Mon Sep 17 00:00:00 2001
 From: yangfl <yangfl@users.noreply.github.com>
 Date: Tue, 8 Aug 2023 04:23:14 +0800
-Subject: [PATCH 1/7] unix: Fix Makefile
+Subject: [PATCH 1/8] unix: Fix Makefile
 
 ---
  ports/unix/Makefile | 7 +++++--
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/ports/unix/Makefile b/ports/unix/Makefile
-index f02e6c635..a7e406d8f 100644
+index 88fa1af04..4199acaa7 100644
 --- a/ports/unix/Makefile
 +++ b/ports/unix/Makefile
 @@ -47,6 +47,9 @@ INC += -I$(BUILD)
@@ -19,9 +19,9 @@ index f02e6c635..a7e406d8f 100644
 +CFLAGS += -DMP_CONFIGFILE="$(MP_CONFIGFILE)"
 +endif
  
- # Debugging/Optimization
- ifdef DEBUG
-@@ -190,7 +193,7 @@ endif
+ # Force the use of 64-bits for file sizes in C library functions on 32-bit platforms.
+ # This option has no effect on 64-bit builds.
+@@ -194,7 +197,7 @@ endif
  
  ifeq ($(MICROPY_PY_JNI),1)
  # Path for 64-bit OpenJDK, should be adjusted for other JDKs
@@ -30,7 +30,7 @@ index f02e6c635..a7e406d8f 100644
  endif
  
  # source files
-@@ -256,7 +259,7 @@ include $(TOP)/py/mkrules.mk
+@@ -260,7 +263,7 @@ include $(TOP)/py/mkrules.mk
  
  test: $(BUILD)/$(PROG) $(TOP)/tests/run-tests.py
  	$(eval DIRNAME=ports/$(notdir $(CURDIR)))
@@ -40,5 +40,5 @@ index f02e6c635..a7e406d8f 100644
  test_full: $(BUILD)/$(PROG) $(TOP)/tests/run-tests.py
  	$(eval DIRNAME=ports/$(notdir $(CURDIR)))
 -- 
-2.45.2
+2.47.2
 
