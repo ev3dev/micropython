@@ -1,0 +1,65 @@
+From: David Lechner <david@lechnology.com>
+Subject: re: fix memory leaks
+
+The match data was not freed, and each call of a function such as re.search
+compiled the pattern again without ever freeing it.
+
+Upstream has a change in review that also frees compiled patterns, but it needs
+the weakref module, which MicroPython 1.25 does not have.
+
+Bug: https://github.com/micropython/micropython-lib/pull/1153
+Forwarded: not-needed
+---
+--- a/micropython-lib/unix-ffi/re/re.py
++++ b/micropython-lib/unix-ffi/re/re.py
+@@ -22,6 +22,9 @@ pcre2_pattern_info = pcre2.func("i", "pcre2_pattern_info_8", "Pip")
+ #       PCRE2_SIZE *pcre2_get_ovector_pointer(pcre2_match_data *match_data);
+ pcre2_get_ovector_pointer = pcre2.func("p", "pcre2_get_ovector_pointer_8", "p")
+ 
++#       void pcre2_match_data_free(pcre2_match_data *match_data);
++pcre2_match_data_free = pcre2.func("v", "pcre2_match_data_free_8", "p")
++
+ #       pcre2_match_data *pcre2_match_data_create_from_pattern(const pcre2_code *code,
+ #           pcre2_general_context *gcontext);
+ pcre2_match_data_create_from_pattern = pcre2.func(
+@@ -93,13 +96,15 @@ class PCREPattern:
+         cap_count = buf[0]
+         match_data = pcre2_match_data_create_from_pattern(self.obj, None)
+         num = pcre2_match(self.obj, s, len(s), pos, _flags, match_data, None)
+-        if num == -1:
++        if num < 0:
+             # No match
++            pcre2_match_data_free(match_data)
+             return None
+         ov_ptr = pcre2_get_ovector_pointer(match_data)
+         # pcre2_get_ovector_pointer return PCRE2_SIZE
+         ov_buf = uctypes.bytearray_at(ov_ptr, PCRE2_SIZE_SIZE * (cap_count + 1) * 2)
+         ov = array.array(PCRE2_SIZE_TYPE, ov_buf)
++        pcre2_match_data_free(match_data)
+         # We don't care how many matching subexpressions we got, we
+         # care only about total # of capturing ones (including empty)
+         return PCREMatch(s, cap_count + 1, ov)
+@@ -166,12 +171,21 @@ class PCREPattern:
+             start = end
+ 
+ 
++# Nothing frees a compiled pattern, so keep them for the next call.
++_cache = {}
++
++
+ def compile(pattern, flags=0):
++    # The type comes first, because MicroPython warns when it compares bytes to str.
++    key = (isinstance(pattern, str), flags, pattern)
++    if key in _cache:
++        return _cache[key]
+     errcode = bytes(4)
+-    erroffset = bytes(4)
++    erroffset = bytes(PCRE2_SIZE_SIZE)
+     regex = pcre2_compile(pattern, PCRE2_ZERO_TERMINATED, flags, errcode, erroffset, None)
+     assert regex
+-    return PCREPattern(regex)
++    r = _cache[key] = PCREPattern(regex)
++    return r
+ 
+ 
+ def search(pattern, string, flags=0):

@@ -1,0 +1,22 @@
+From: Project516 <138796702+Project516@users.noreply.github.com>
+Subject: os: find the subdirectories in walk
+
+ilistdir returns the type of a file in the format that S_ISDIR needs, so do
+not shift it. Every directory was listed as a file.
+
+Bug: https://github.com/micropython/micropython-lib/issues/361
+Forwarded: no
+---
+--- a/micropython-lib/unix-ffi/os/os/__init__.py
++++ b/micropython-lib/unix-ffi/os/os/__init__.py
+@@ -165,9 +165,8 @@ def walk(top, topdown=True):
+     files = []
+     dirs = []
+     for dirent in ilistdir(top):
+-        mode = dirent[1] << 12
+         fname = fsdecode(dirent[0])
+-        if stat_.S_ISDIR(mode):
++        if stat_.S_ISDIR(dirent[1]):
+             if fname != "." and fname != "..":
+                 dirs.append(fname)
+         else:

@@ -1,0 +1,19 @@
+From: Project516 <138796702+Project516@users.noreply.github.com>
+Subject: time: add perf_counter and process_time
+
+The timeit module needs perf_counter, so it could not be imported.
+
+Forwarded: no
+---
+--- a/micropython-lib/python-stdlib/time/time.py
++++ b/micropython-lib/python-stdlib/time/time.py
+@@ -1,6 +1,9 @@
+ from utime import *
+ from micropython import const
+ 
++# The clock is a float with double precision here.
++from utime import time as perf_counter, clock as process_time
++
+ _TS_YEAR = const(0)
+ _TS_MON = const(1)
+ _TS_MDAY = const(2)

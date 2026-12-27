@@ -1,0 +1,74 @@
+From: David Lechner <david@lechnology.com>
+Subject: re: do not hang on empty matches
+
+sub and findall searched at the same place again after a match without any
+characters, for example with the pattern "x*".
+
+sub also cut off the start of the string after each match, so "^" matched more
+than once.
+
+Forwarded: no
+---
+--- a/micropython-lib/unix-ffi/re/re.py
++++ b/micropython-lib/unix-ffi/re/re.py
+@@ -115,23 +115,22 @@ class PCREPattern:
+     def sub(self, repl, s, count=0):
+         if not callable(repl):
+             assert "\\" not in repl, "Backrefs not implemented"
+-        res = ""
+-        while s:
+-            m = self.search(s)
++        res = s[:0]
++        pos = last = 0
++        while pos <= len(s):
++            m = self.search(s, pos)
+             if not m:
+-                return res + s
++                break
+             beg, end = m.span()
+-            res += s[:beg]
+-            if callable(repl):
+-                res += repl(m)
+-            else:
+-                res += repl
+-            s = s[end:]
+-            if count != 0:
+-                count -= 1
+-                if count == 0:
+-                    return res + s
+-        return res
++            res += s[last:beg]
++            res += repl(m) if callable(repl) else repl
++            last = end
++            # Always move on, also after an empty match.
++            pos = end if end > beg else end + 1
++            count -= 1
++            if count == 0:
++                break
++        return res + s[last:]
+ 
+     def split(self, s, maxsplit=0):
+         res = []
+@@ -157,10 +156,10 @@ class PCREPattern:
+     def findall(self, s):
+         res = []
+         start = 0
+-        while True:
++        while start <= len(s):
+             m = self.search(s, start)
+             if not m:
+-                return res
++                break
+             if m.num == 1:
+                 res.append(m.group(0))
+             elif m.num == 2:
+@@ -168,7 +167,8 @@ class PCREPattern:
+             else:
+                 res.append(m.groups())
+             beg, end = m.span(0)
+-            start = end
++            start = end if end > beg else end + 1
++        return res
+ 
+ 
+ # Nothing frees a compiled pattern, so keep them for the next call.

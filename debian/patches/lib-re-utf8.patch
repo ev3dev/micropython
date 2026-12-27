@@ -1,0 +1,53 @@
+From: David Lechner <david@lechnology.com>
+Subject: re: fix strings with non-ASCII characters
+
+The PCRE library counts bytes, but Python counts characters. So the end of the
+string was not searched, and matches after a non-ASCII character were at the
+wrong place.
+
+Forwarded: no
+---
+--- a/micropython-lib/unix-ffi/re/re.py
++++ b/micropython-lib/unix-ffi/re/re.py
+@@ -51,6 +51,7 @@ MULTILINE = M = 0x400
+ DOTALL = S = 0x20
+ VERBOSE = X = 0x80
+ PCRE2_ANCHORED = 0x80000000
++PCRE2_UTF = 0x80000
+ 
+ # TODO. Note that Python3 has unicode by default
+ ASCII = A = 0
+@@ -95,7 +96,12 @@ class PCREPattern:
+         pcre2_pattern_info(self.obj, PCRE2_INFO_CAPTURECOUNT, buf)
+         cap_count = buf[0]
+         match_data = pcre2_match_data_create_from_pattern(self.obj, None)
+-        num = pcre2_match(self.obj, s, len(s), pos, _flags, match_data, None)
++        # The library counts bytes, but Python counts characters.
++        raw = s.encode() if isinstance(s, str) else s
++        ascii = len(raw) == len(s)
++        if not ascii:
++            pos = len(s[:pos].encode())
++        num = pcre2_match(self.obj, raw, len(raw), pos, _flags, match_data, None)
+         if num < 0:
+             # No match
+             pcre2_match_data_free(match_data)
+@@ -105,6 +111,10 @@ class PCREPattern:
+         ov_buf = uctypes.bytearray_at(ov_ptr, PCRE2_SIZE_SIZE * (cap_count + 1) * 2)
+         ov = array.array(PCRE2_SIZE_TYPE, ov_buf)
+         pcre2_match_data_free(match_data)
++        if not ascii:
++            for i, n in enumerate(ov):
++                if n != PCRE2_UNSET:
++                    ov[i] = len(raw[:n].decode())
+         # We don't care how many matching subexpressions we got, we
+         # care only about total # of capturing ones (including empty)
+         return PCREMatch(s, cap_count + 1, ov)
+@@ -180,6 +190,8 @@ def compile(pattern, flags=0):
+     key = (isinstance(pattern, str), flags, pattern)
+     if key in _cache:
+         return _cache[key]
++    if isinstance(pattern, str):
++        flags |= PCRE2_UTF
+     errcode = bytes(4)
+     erroffset = bytes(PCRE2_SIZE_SIZE)
+     regex = pcre2_compile(pattern, PCRE2_ZERO_TERMINATED, flags, errcode, erroffset, None)

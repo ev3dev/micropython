@@ -1,0 +1,20 @@
+From: Project516 <138796702+Project516@users.noreply.github.com>
+Subject: os: keep the functions of the built-in module
+
+This module replaces the built-in one, so programs could not use functions
+that it does not define, such as statvfs.
+
+Forwarded: no
+---
+--- a/micropython-lib/unix-ffi/os/os/__init__.py
++++ b/micropython-lib/unix-ffi/os/os/__init__.py
+@@ -5,6 +5,9 @@ import stat as stat_
+ import ffilib
+ import uos
+ 
++# This module replaces the built-in one, so keep the functions it does not define.
++from uos import *
++
+ R_OK = const(4)
+ W_OK = const(2)
+ X_OK = const(1)

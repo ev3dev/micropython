@@ -1,0 +1,144 @@
+From: David Lechner <david@lechnology.com>
+Subject: socket, select, ssl: make sockets work with poll and TLS
+
+The C code of select and tls read the file number of a socket object from the
+wrong place, because the class in the socket module inherits from the built-in
+one. So poll could report a socket that has no data, and TLS connections failed.
+
+Keep the built-in socket in an attribute instead, and take it out where C code
+needs it. This also makes "with socket()" work, and sendall sends all of the
+data.
+
+The wrong file number is a bug in MicroPython itself, so this can be removed when
+it is fixed there.
+
+Based on a patch from Project516.
+
+Bug: https://github.com/micropython/micropython/issues/8461
+Forwarded: no
+---
+--- a/micropython-lib/unix-ffi/socket/socket.py
++++ b/micropython-lib/unix-ffi/socket/socket.py
+@@ -42,20 +42,49 @@
+             pass
+ 
+ 
+-class socket(_socket.socket):
++# This class does not inherit from the built-in one, because the C code of select
++# and tls would then read the file number from the wrong place. The select and ssl
++# modules of this library take the built-in socket out of it.
++class socket:
++    def __new__(cls, *args):
++        # A program that has the protocol from getaddrinfo also has the address
++        # from there. The built-in requests module does this, and needs the
++        # built-in socket.
++        if cls is socket and len(args) == 3 and args[2]:
++            return _socket.socket(*args)
++        return object.__new__(cls)
++
++    def __init__(self, *args):
++        self._sock = _socket.socket(*args)
++
++    def __getattr__(self, name):
++        if name == "_sock":
++            raise AttributeError(name)
++        return getattr(self._sock, name)
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *args):
++        self._sock.close()
++
+     def accept(self):
+-        s, addr = super().accept()
++        s, addr = self._sock.accept()
+         addr = _socket.sockaddr(addr)
+-        return (s, (_socket.inet_ntop(addr[0], addr[1]), addr[2]))
++        res = object.__new__(socket)
++        res._sock = s
++        return (res, (_socket.inet_ntop(addr[0], addr[1]), addr[2]))
+ 
+     def bind(self, addr):
+-        return super().bind(_resolve_addr(addr))
++        return self._sock.bind(_resolve_addr(addr))
+ 
+     def connect(self, addr):
+-        return super().connect(_resolve_addr(addr))
++        return self._sock.connect(_resolve_addr(addr))
+ 
+-    def sendall(self, *args):
+-        return self.send(*args)
++    def sendall(self, data):
++        data = memoryview(data)
++        while data:
++            data = data[self._sock.send(data) :]
+ 
+     def sendto(self, data, addr):
+-        return super().sendto(data, _resolve_addr(addr))
++        return self._sock.sendto(data, _resolve_addr(addr))
+--- a/micropython-lib/unix-ffi/select/select.py
++++ b/micropython-lib/unix-ffi/select/select.py
+@@ -5,6 +5,7 @@
+ import ffilib
+ import utime
+ import math
++import uselect
+ from uselect import *
+ 
+ 
+@@ -103,3 +104,42 @@
+     fd = epoll_create(sizehint)
+     os.check_error(fd)
+     return Epoll(fd)
++
++
++class _Poll:
++    def __init__(self):
++        self._poll = uselect.poll()
++        self._sockets = {}
++
++    # C code cannot read the sockets of the socket module, only the one inside.
++    def _native(self, obj):
++        sock = getattr(obj, "_sock", obj)
++        if sock is not obj:
++            self._sockets[id(sock)] = obj
++        return sock
++
++    def register(self, obj, *args):
++        return self._poll.register(self._native(obj), *args)
++
++    def modify(self, obj, eventmask):
++        return self._poll.modify(self._native(obj), eventmask)
++
++    def unregister(self, obj):
++        sock = getattr(obj, "_sock", obj)
++        self._sockets.pop(id(sock), None)
++        return self._poll.unregister(sock)
++
++    def _result(self, r):
++        return (self._sockets.get(id(r[0]), r[0]),) + tuple(r[1:])
++
++    def poll(self, *args):
++        r = self._poll.poll(*args)
++        return [self._result(x) for x in r] if self._sockets else r
++
++    def ipoll(self, *args):
++        r = self._poll.ipoll(*args)
++        return map(self._result, r) if self._sockets else r
++
++
++def poll():
++    return _Poll()
+--- a/micropython-lib/python-stdlib/ssl/ssl.py
++++ b/micropython-lib/python-stdlib/ssl/ssl.py
+@@ -34,7 +34,8 @@
+         self, sock, server_side=False, do_handshake_on_connect=True, server_hostname=None
+     ):
+         return self._context.wrap_socket(
+-            sock,
++            # The sockets of the socket module hold the built-in one.
++            getattr(sock, "_sock", sock),
+             server_side=server_side,
+             do_handshake_on_connect=do_handshake_on_connect,
+             server_hostname=server_hostname,

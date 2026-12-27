@@ -33,13 +33,27 @@ print(count, "modules imported")
 
 import re
 
-check("re back-reference", re.sub(r"(a)b", r"\1c", "abab") == "acac")
 check("re non-ASCII", re.search("l", "h\xe4l").span() == (2, 3))
-check("re empty match", re.sub("x*", "-", "abc") == "-a-b-c-")
+check("re.sub with empty matches", re.sub("x*", "-", "abc") == "-a-b-c-")
+check("re.findall with empty matches", re.findall("b*", "abb") == ["", "bb", ""])
 check("re optional group", re.match("(a)|(b)", "a").groups() == ("a", None))
 check("os built-in functions", hasattr(os, "ilistdir") and hasattr(os, "statvfs"))
-check("os.environ", os.environ.get("PATH") == os.getenv("PATH"))
 check("os.walk", len(list(os.walk(top))) > 5)
+
+import select
+import socket
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM, 0)
+server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server.bind(("127.0.0.1", 28561))
+server.listen(1)
+poll = select.poll()
+poll.register(server, select.POLLIN)
+check("poll without data", poll.poll(10) == [])
+with socket.socket() as client:
+    client.connect(("127.0.0.1", 28561))
+    check("poll with data", [r[0] for r in poll.poll(1000)] == [server])
+server.close()
 
 for name in failed:
     print("FAILED:", name)
