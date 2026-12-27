@@ -11,78 +11,63 @@ export BUILD_VERBOSE = 1
 export CFLAGS_EXTRA := $(CPPFLAGS) $(CFLAGS)
 export LDFLAGS_EXTRA := $(LDFLAGS)
 
-CONFIGPORT := \
-  STRIP=true FROZEN_MANIFEST=../../debian/config/manifest.py \
-  MICROPY_SSL_AXTLS=0 MICROPY_SSL_MBEDTLS=1 MICROPY_PY_BTREE=0 \
-  MICROPY_PY_FFI=1 MICROPY_PY_JNI=1
+# json is not here, because the one that is built in is much faster.
+UNIX_FFI = _libc _markupbase email.charset email.encoders email.errors \
+	email.header email.internal fcntl ffilib getopt gettext glob \
+	html.entities html.parser machine multiprocessing os pwd pyb re select \
+	signal socket sqlite3 timeit tty ucurses urllib.parse
+PYTHON_STDLIB = __future__ abc argparse base64 bisect cmd collections \
+	collections-defaultdict contextlib copy curses.ascii datetime errno \
+	fnmatch functools gzip hashlib-core hashlib-sha224 hashlib-sha256 \
+	hashlib-sha384 hashlib-sha512 heapq hmac html inspect io itertools \
+	keyword locale logging operator os-path pathlib pickle pkg_resources \
+	pkgutil pprint quopri random shutil ssl stat string struct tarfile \
+	tarfile-write tempfile textwrap threading time traceback types unittest \
+	unittest-discover uu warnings zlib
+MICROPYTHON = uaiohttpclient ucontextlib udnspkt umqtt.robust umqtt.simple \
+	upysh urequests urllib.urequest xmltok
+MODULE_DIRS = $(addprefix unix-ffi/,$(UNIX_FFI)) \
+	$(addprefix python-stdlib/,$(PYTHON_STDLIB)) \
+	$(addprefix micropython/,$(MICROPYTHON))
 
-include /usr/share/dpkg/architecture.mk
+# These do not work.
+SKIP = _parseaddr.py _policybase.py
 
-ifeq ($(DEB_HOST_ARCH),i386)
-  # ../py/binary.c:161:5: error: invalid conversion from type ‘_Float16’ without option ‘-msse2’
-  CFLAGS_EXTRA += -DMICROPY_FLOAT_USE_NATIVE_FLT16=0
-endif
-
-ifeq ($(DEB_HOST_ARCH),x32)
-  # ../py/nlrx64.c:106: Error: operand type mismatch for `movq'
-  CFLAGS_EXTRA += -DMICROPY_NLR_SETJMP=1
-endif
-
-HAVE_NATIVE :=
-ifneq (,$(filter $(DEB_HOST_ARCH),amd64 i386 armhf armel))
-  HAVE_NATIVE := 1
-endif
-
-SKIP_TESTS := ussl_basic
-ifneq ($(DEB_HOST_ARCH),amd64)
-  SKIP_TESTS += mpy_native
-endif
-
-SKIP_TESTS_ARGS := -e '(?:$(subst $(eval) ,|,$(SKIP_TESTS)))'
-
+LIB_SRC = $(CURDIR)/debian/build/lib-src
+LIB_MPY = $(CURDIR)/debian/build/lib-mpy
 
 %:
-	dh $@ --with sphinxdoc
-
-%-arch:
 	dh $@
 
-%-indep:
-	dh $@ --with sphinxdoc
+override_dh_auto_configure:
 
-clean:
-	dh $@
+override_dh_auto_clean:
+	$(MAKE) -C mpy-cross clean
+	rm -rf debian/build py/__pycache__
 
-override_dh_auto_clean-arch:
-	dh_auto_clean -a --sourcedirectory=ports/unix/
-	+$(MAKE) -C mpy-cross clean
-	rm -rf py/__pycache__
+override_dh_auto_build:
+	dh_auto_build --sourcedirectory=mpy-cross/
+	mkdir -p $(LIB_SRC)
+	set -e; for dir in $(MODULE_DIRS); do \
+		cd $(CURDIR)/micropython-lib/$$dir; \
+		find . -name '*.py' ! -name manifest.py ! -name 'test*.py' \
+			! -name 'example*.py' ! -path './tests/*' ! -path './examples/*' \
+			$(foreach name,$(SKIP),! -name $(name)) \
+			-exec cp --parents -t $(LIB_SRC) {} +; \
+	done
+	set -e; cd $(LIB_SRC); find . -name '*.py' -printf '%P\n' | while read -r file; do \
+		out=$(LIB_MPY)/$${file%.py}.mpy; \
+		mkdir -p "$$(dirname "$$out")"; \
+		$(CURDIR)/mpy-cross/build/mpy-cross -s "$$file" -o "$$out" "$$file"; \
+	done
 
-override_dh_auto_clean-indep:
-	-dh_auto_clean -i --sourcedirectory=docs/
-
-override_dh_auto_configure-arch:
-	dh_auto_build -a --sourcedirectory=mpy-cross/
-
-override_dh_auto_build-arch:
-	dh_auto_build -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT)
-
-override_dh_auto_build-indep: docs/build/html/
-
-docs/build/html/: docs/conf.py $(wildcard docs/*.rst docs/*/*.rst docs/*/*/*.rst)
-	python3 -m sphinx docs/ $@
-
-override_dh_auto_test-arch:
-	# remove all tests, since they cause numerous errors
-	# dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="$(SKIP_TESTS_ARGS)"
-	# dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="-d thread jni"
-ifdef HAVE_NATIVE
-	# dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--emit native $(SKIP_TESTS_ARGS)"
-endif
-	# dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--via-mpy -d basics float micropython"
-ifdef HAVE_NATIVE
-	# dh_auto_test -a --sourcedirectory=ports/unix/ -- $(CONFIGPORT) TESTS_ARGS="--via-mpy --emit native -d basics float micropython"
+# Check that the micropython package can load the modules.
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	MICROPYPATH=.frozen:$(LIB_MPY) micropython debian/test-modules.py $(LIB_MPY)
 endif
 
-override_dh_auto_install-arch:
-	dh_auto_install -a --sourcedirectory=ports/unix/ -- PREFIX=/usr $(CONFIGPORT)
+override_dh_auto_install:
+	install -D -m 755 mpy-cross/build/mpy-cross debian/tmp/usr/bin/mpy-cross
+	mkdir -p debian/tmp/usr/lib
+	cp -r $(LIB_MPY) debian/tmp/usr/lib/micropython

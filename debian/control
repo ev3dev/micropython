@@ -1,57 +1,43 @@
 Source: micropython
-Maintainer: Yangfl <mmyangfl@gmail.com>
+Maintainer: David Lechner <david@lechnology.com>
 Section: python
 Priority: optional
 Build-Depends:
  debhelper-compat (= 13),
+ libncursesw6 <!nocheck>,
+ libpcre2-8-0 <!nocheck>,
+ libsqlite3-0 <!nocheck>,
+ micropython (>= 1.25) <!nocheck>,
  python3,
-Build-Depends-Arch:
- pkgconf,
- libffi-dev,
- libmbedtls-dev,
- default-jdk-headless,
-Build-Depends-Indep:
- python3-sphinx,
- python3-sphinxcontrib.jquery,
- python3-doc,
 Rules-Requires-Root: no
 Standards-Version: 4.7.2
 Homepage: https://micropython.org/
-Vcs-Browser: https://salsa.debian.org/yangfl-guest/micropython
-Vcs-Git: https://salsa.debian.org/yangfl-guest/micropython.git
+Vcs-Browser: https://github.com/ev3dev/micropython
+Vcs-Git: https://github.com/ev3dev/micropython.git -b ev3dev-trixie
 
-Package: micropython
+Package: mpy-cross
 Architecture: any
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
-Suggests:
- default-jre-headless,
-Description: Unix/Linux port of MicroPython for board-independent use on the host
- The Unix port of MicroPython allows testing of programs intended for
- microcontrollers on the local Debian host machine (except for hardware-specific
- parts). It can also be used as another, tiny but mostly compatible, Python 3
- runtime for small scripts (but it comes with FFI and JNI support). This port
- uses optimised assembly code on ARM/Thumb, MIPS, i386 and amd64, and
- setjmp/longjmp-based fallback code on all other architectures.
+Description: Compiler for MicroPython modules
+ mpy-cross compiles Python source files to .mpy files. MicroPython loads these
+ faster than source files.
+ .
+ MicroPython can only load files from a matching version of mpy-cross. This one
+ is for the micropython package in Debian trixie.
 
-Package: micropython-doc
+Package: micropython-lib
 Architecture: all
 Depends:
  ${misc:Depends},
- ${sphinxdoc:Depends},
-Built-Using:
- ${sphinxdoc:Built-Using},
-Suggests:
- python3-doc,
-Section: doc
-Multi-Arch: foreign
-Description: Documentation and examples for MicroPython - HTML format
- The Unix port of MicroPython allows testing of programs intended for
- microcontrollers on the local Debian host machine (except for hardware-specific
- parts). It can also be used as another, tiny but mostly compatible, Python 3
- runtime for small scripts (but it comes with FFI and JNI support). This port
- uses optimised assembly code on ARM/Thumb, MIPS, i386 and amd64, and
- setjmp/longjmp-based fallback code on all other architectures.
- .
- This contains the documentation in HTML format.
+ libpcre2-8-0,
+ micropython (>= 1.25),
+ micropython (<< 1.26~),
+Recommends:
+ libncursesw6,
+ libsqlite3-0,
+Description: Standard library modules for MicroPython
+ These are modules of the Python standard library that are not built into
+ MicroPython, such as argparse, datetime, logging and threading. There are also
+ some modules that only exist for MicroPython, such as umqtt.
