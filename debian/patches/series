@@ -6,7 +6,6 @@
 0006-extmod-Use-system-mbedtls.patch
 0007-py-mkrules.mk-Workaround-missing-submodules-dir.patch
 0008-extmod-modtls_mbedtls.c-Decrease-the-mbedTLS-DEBUG-l.patch
-mip.patch
 lib-os-builtin.patch
 lib-os-walk.patch
 lib-re-optional-groups.patch
