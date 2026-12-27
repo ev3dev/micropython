@@ -1,9 +1,21 @@
-micropython (1.25.0+ds-1+ev3dev1) UNRELEASED; urgency=medium
+micropython (1.25.0+ds-1+ev3dev1) trixie; urgency=medium
 
+  [ David Lechner ]
   * Build only the mpy-cross and micropython-lib packages, because Debian has
     the micropython package but not these.
+  * re: fix groups that did not match, memory leaks, empty matches and strings
+    with non-ASCII characters.
+  * socket, select, ssl: make sockets work with poll and TLS.
+  * random: add the step of randrange.
 
- -- David Lechner <david@lechnology.com>  Sat, 26 Dec 2026 23:45:00 -0600
+  [ Project516 ]
+  * os: keep the functions of the built-in module, and find the subdirectories
+    in walk.
+  * time: add perf_counter and process_time.
+  * hashlib: return bytes from digest.
+  * heapq: use the built-in functions.
+
+ -- David Lechner <david@lechnology.com>  Sun, 27 Dec 2026 01:17:22 -0600
 
 micropython (1.25.0+ds-1) unstable; urgency=medium
 
