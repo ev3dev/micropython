@@ -1,0 +1,19 @@
+From: Project516 <138796702+Project516@users.noreply.github.com>
+Subject: hashlib: return bytes from digest
+
+sha224, sha384 and sha512 returned a bytearray, but the built-in ones and
+CPython return bytes. A bytearray cannot be the key of a dictionary.
+
+Forwarded: no
+---
+--- a/micropython-lib/python-stdlib/hashlib-core/hashlib/_sha.py
++++ b/micropython-lib/python-stdlib/hashlib-core/hashlib/_sha.py
+@@ -27,7 +27,7 @@ class sha:
+         self._update(s)
+ 
+     def digest(self):
+-        return self.copy()._final()[: self._digestsize]
++        return bytes(self.copy()._final()[: self._digestsize])
+ 
+     def hexdigest(self):
+         return "".join(["%.2x" % i for i in self.digest()])

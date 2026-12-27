@@ -1,0 +1,35 @@
+From: David Lechner <david@lechnology.com>
+Subject: random: add the step of randrange
+
+The built-in randrange has it, but this one replaces that. An empty range
+also raises an exception now, like in the built-in one.
+
+Forwarded: no
+---
+--- a/micropython-lib/python-stdlib/random/random.py
++++ b/micropython-lib/python-stdlib/random/random.py
+@@ -16,11 +16,13 @@ def getrandbits(bits: int) -> int:
+     return d
+ 
+ 
+-def randrange(start, stop=None):
++def randrange(start, stop=None, step=1):
+     if stop is None:
+         stop = start
+         start = 0
+-    upper = stop - start
++    upper = -((start - stop) // step)
++    if upper <= 0:
++        raise ValueError("empty range")
+     bits = 0
+     pwr2 = 1
+     while upper > pwr2:
+@@ -30,7 +32,7 @@ def randrange(start, stop=None):
+         r = getrandbits(bits)
+         if r < upper:
+             break
+-    return r + start
++    return r * step + start
+ 
+ 
+ def randint(start, stop):

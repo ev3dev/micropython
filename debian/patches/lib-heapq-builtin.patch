@@ -1,0 +1,20 @@
+From: Project516 <138796702+Project516@users.noreply.github.com>
+Subject: heapq: use the built-in functions
+
+This module replaces the built-in one to add functions such as nlargest, but
+its versions of the basic functions are about 8 times slower.
+
+Forwarded: no
+---
+--- a/micropython-lib/python-stdlib/heapq/heapq.py
++++ b/micropython-lib/python-stdlib/heapq/heapq.py
+@@ -500,6 +500,9 @@ def nlargest(n, iterable, key=None):
+     return [r[2] for r in result]  # undecorate
+ 
+ 
++# The built-in functions are faster.
++from uheapq import *
++
+ if __name__ == "__main__":
+     # Simple sanity test
+     heap = []

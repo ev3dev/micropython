@@ -40,6 +40,16 @@ check("re optional group", re.match("(a)|(b)", "a").groups() == ("a", None))
 check("os built-in functions", hasattr(os, "ilistdir") and hasattr(os, "statvfs"))
 check("os.walk", len(list(os.walk(top))) > 5)
 
+import hashlib
+import heapq
+import random
+
+check("random.randrange with a step", random.randrange(5, 10, 5) == 5)
+check("random.randrange down", random.randrange(10, 9, -1) == 10)
+check("random.randrange with a large number", 0 <= random.randrange(1 << 40) < 1 << 40)
+check("hashlib.sha512", type(hashlib.sha512(b"a").digest()) is bytes)
+check("heapq", heapq.nlargest(2, [1, 5, 3]) == [5, 3])
+
 import select
 import socket
 
